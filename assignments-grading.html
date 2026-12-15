@@ -82,6 +82,7 @@
                         <li><a href="#reporting">Grade Reporting</a></li>
                         <li><a href="#github">Using GitHub</a></li>
                         <li><a href="#branches">Working with Git Branches</a></li>
+                        <li><a href="#ec2-config">Configuring git on EC2 Instances</a></li>
                     </ul>
 
                     <h4 id="specs-grading">Specifications Grading</h4>
@@ -528,14 +529,6 @@ To https://github.com/mpcs-cc/a3-vasv.git
                     <li>Repeat the "<b>add → commit → push</b>" cycle every time you want to update the remote repository.</li>
                 </ol>
 
-                <div class="card text-white bg-secondary">
-                    <h4 class="card-header">GitHub account for commits</h4>
-                    <div class="card-body">
-                        <p class="card-text">All commits to your repository <i><u>must be made using the GitHub account that is linked to your CNetID when you first accept an assignment in this class</u></i>. If for some reason you need to change your account during the course of the quarter, you must get approval first. Please do not commit code using any other GitHub account; doing so will result in an automatic “U” for the assignment and potentially an "F" for the class.</p>
-                    </div>
-                </div>
-                <br />
-
                 <h4 id="branches">Working with Git Branches</h4>
 
                 <p>Since you’re the only one working in your repository you can make and commit all changes directly into the <code>main</code> (default) branch. However, when the work becomes a bit more complex during the capstone project, you will need to use branches to avoid breaking any working code.</p>
@@ -593,6 +586,47 @@ To https://github.com/mpcs-cc/gas-instructor.git
                         </div>
                     </div>
                 </p>
+
+                <h4 id="ec2-config">Configuring git on EC2 Instances</h4>
+                
+                <p>You will be editing code on EC2 multiple instances for the duration of the class. Managing your GitHub repository from an EC2 instance requires some additional setup in order to avoid having to manually authenticate to GitHub for every <code>git</code> command. To configure <code>git</code> on your instance:</p>
+
+                <ol>
+                    <li>Create a git config file: <code>/home/ubuntu/.gitconfig</code> and add the following to the file:<br />
+                  
+                        <div class="card bg-light">
+                            <div class="code-text">
+                                <code><pre># This is Git's per-user configuration file.
+[user]
+    name = YOUR NAME
+    email = YOUR_CNetID@uchicago.edu
+[credential]
+    helper = "!f() { echo \"username=x-access-token\"; echo \"password=$GITHUB_TOKEN\"; }; f"
+                                </pre></code>
+                            </div>
+                        </div>
+                    </li><br />
+
+                    <li>If you don't already have a GitHub personal access token (PAT), create one now. Ensure your PAT has repo permissions by checking the top-level "repo" permissions box when you create the token. You can use either a fine-grained or a classic PAT; it's easier to configure permissions on a classic PAT and it's sufficiently secure for our purposes, but the choice is yours.</li><br />
+
+                    <li>Export your PAT to your shell environment. The easiest way to do this is to edit your <code>/home/ubuntu/.bashrc</code> file. Find the line <code>export GITHUB_TOKEN</code> and replace the placeholder with your PAT, like so:<br />
+                        <div class="card bg-light">
+                            <div class="code-text">
+                                <code><pre>export GITHUB_TOKEN=ghp_ewrf768erCeubvsruiUVN8edcjSCgDgdwe8s
+                                </pre></code>
+                            </div>
+                        </div>
+                    </li><br />
+                </ol>
+
+                <div class="card text-dark bg-warning">
+                    <h4 class="card-header">VERY IMPORTANT: GitHub account for commits</h4>
+                    <div class="card-body">
+                        <p class="card-text">All commits to your repository <i><u>must be made using the GitHub account that is linked to your CNetID when you first accept an assignment in this class</u></i>. If for some reason you need to change your account during the course of the quarter, you must get approval first. Please do not commit code using any other GitHub account; doing so will result in an automatic “U” for the assignment and potentially an "F" for the class. To ensure that all commits are from the sam account, make sure you create a <code>.gitconfig</code> file as described above.</p>
+                    </div>
+                </div>
+                <br />
+
 
             </section>
 
