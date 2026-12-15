@@ -607,9 +607,9 @@ To https://github.com/mpcs-cc/gas-instructor.git
                         </div>
                     </li><br />
 
-                    <li>If you don't already have a GitHub personal access token (PAT), create one now. Ensure your PAT has repo permissions by checking the top-level "repo" permissions box when you create the token. You can use either a fine-grained or a classic PAT; it's easier to configure permissions on a classic PAT and it's sufficiently secure for our purposes, but the choice is yours.</li><br />
+                    <li>If you don't already have a GitHub personal access token (PAT), <a href="https://github.com/settings/tokens" target="_blank">create one now</a> . Ensure your PAT has (at minimum) repo permissions by checking the top-level "repo" permissions box when you create the token. You can use either a fine-grained or a classic PAT; it's easier to configure permissions on a classic PAT and it's sufficiently secure for our purposes, but the choice is yours.</li><br />
 
-                    <li>Export your PAT to your shell environment. The easiest way to do this is to edit your <code>/home/ubuntu/.bashrc</code> file. Find the line <code>export GITHUB_TOKEN</code> and replace the placeholder with your PAT, like so:<br />
+                    <li>Export your PAT to your EC2 instance's shell environment. The easiest way to do this is to edit your <code>/home/ubuntu/.bashrc</code> file. Find the line <code>export GITHUB_TOKEN</code> and replace the placeholder with your PAT, like so:<br />
                         <div class="card bg-light">
                             <div class="code-text">
                                 <code><pre>export GITHUB_TOKEN=ghp_ewrf768erCeubvsruiUVN8edcjSCgDgdwe8s
